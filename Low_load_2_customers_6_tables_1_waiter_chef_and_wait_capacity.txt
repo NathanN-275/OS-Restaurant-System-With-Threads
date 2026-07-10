@@ -1,0 +1,66 @@
+Customer 1 arrived at the restaurant 
+Customer 2 arrived at the restaurant 
+[38.849] Customer arrived 
+
+[38.851] Seat acquired
+[38.851] Customer enqueued
+Customer 1 is being seated
+[38.851] Customer seated 
+
+Customer 1 placed order for Pizza
+[38.851] Order placed 
+
+[38.849] Customer arrived 
+
+[38.851] Seat acquired
+Waiter 1 seated Customer 1
+[38.851] Customer seated 
+
+Waiter 1 took order from Customer 1
+[38.851] Order taken 
+
+[38.851] Customer enqueued
+Customer 2 is being seated
+[38.851] Customer seated 
+
+Customer 2 placed order for Pizza
+[38.851] Order placed 
+
+Chef received order for Customer 1
+[38.851] Order received 
+
+Chef prepared meal for Customer 1
+[40.852] Meal prepared 
+
+Waiter 1 served meal to Customer 1 
+[40.852] Meal served 
+
+Waiter 1 seated Customer 2
+[40.852] Customer seated 
+
+Customer 1's meal is ready
+Waiter 1 took order from Customer 2
+[40.852] Meal ready 
+
+[40.852] Order taken 
+
+Chef received order for Customer 2
+[40.852] Order received 
+
+Customer 1 is leaving the restaurant
+[41.856] Customer leaving 
+
+Chef prepared meal for Customer 2
+[42.853] Meal prepared 
+
+Waiter 1 served meal to Customer 2 
+Customer 2's meal is ready
+[42.853] Meal served 
+
+[42.853] Meal ready 
+
+Customer 2 is leaving the restaurant
+[44.854] Customer leaving 
+
+All customers have been served. Closing restaurant.
+[44.854] Restaurant closed

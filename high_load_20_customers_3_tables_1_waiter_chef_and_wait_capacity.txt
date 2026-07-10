@@ -1,0 +1,642 @@
+Customer 2 arrived at the restaurant 
+Customer 5 arrived at the restaurant 
+Customer 14 arrived at the restaurant 
+Customer 16 arrived at the restaurant 
+Customer 20 arrived at the restaurant 
+Customer 3 arrived at the restaurant 
+Customer 8 arrived at the restaurant 
+Customer 12 arrived at the restaurant 
+Customer 18 arrived at the restaurant 
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+[11.369] Seat acquired
+[11.368] Customer arrived 
+
+[11.369] Customer enqueued
+Customer 2 is being seated
+[11.369] Customer seated 
+
+Customer 2 placed order for Pasta
+[11.369] Seat acquired
+[11.369] Order placed 
+
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+[11.368] Customer arrived 
+
+Waiter 1 seated Customer 2
+[11.369] Customer seated 
+
+Waiter 1 took order from Customer 2
+[11.369] Customer enqueued
+Customer 20 is being seated
+[11.369] Order taken 
+
+[11.369] Customer seated 
+
+[11.369] Seat acquired
+Customer 20 placed order for Burger
+[11.369] Order placed 
+
+Chef received order for Customer 2
+[11.369] Order received 
+
+Customer 4 arrived at the restaurant 
+Customer 1 arrived at the restaurant 
+Customer 9 arrived at the restaurant 
+Customer 10 arrived at the restaurant 
+[12.364] Customer arrived 
+
+[12.364] Customer arrived 
+
+[12.364] Customer arrived 
+
+Customer 7 arrived at the restaurant 
+[12.364] Customer arrived 
+
+[12.364] Customer arrived 
+
+Customer 19 arrived at the restaurant 
+[12.364] Customer arrived 
+
+Customer 6 arrived at the restaurant 
+Customer 15 arrived at the restaurant 
+Customer 17 arrived at the restaurant 
+[13.365] Customer arrived 
+
+Customer 11 arrived at the restaurant 
+[13.365] Customer arrived 
+
+Customer 13 arrived at the restaurant 
+[13.365] Customer arrived 
+
+[13.365] Customer arrived 
+
+[13.365] Customer arrived 
+
+Chef prepared meal for Customer 2
+[13.370] Meal prepared 
+
+Waiter 1 served meal to Customer 2 
+[13.370] Meal served 
+
+Waiter 1 seated Customer 20
+[13.370] Customer seated 
+
+Waiter 1 took order from Customer 20
+[13.370] Order taken 
+
+Customer 2's meal is ready
+[13.370] Meal ready 
+
+[13.370] Customer enqueued
+Customer 5 is being seated
+[13.370] Customer seated 
+
+Customer 5 placed order for Pasta
+[13.370] Order placed 
+
+Chef received order for Customer 20
+[13.370] Order received 
+
+Customer 2 is leaving the restaurant
+[15.374] Customer leaving 
+
+Chef prepared meal for Customer 20
+[15.374] Meal prepared 
+
+[15.374] Seat acquired
+Waiter 1 served meal to Customer 20 
+Customer 20's meal is ready
+[15.374] Meal ready 
+
+[15.374] Meal served 
+
+Waiter 1 seated Customer 5
+[15.374] Customer seated 
+
+[15.374] Customer enqueued
+Customer 12 is being seated
+[15.374] Customer seated 
+
+Customer 12 placed order for Pasta
+[15.374] Order placed 
+
+Chef received order for Customer 5
+[15.374] Order received 
+
+Waiter 1 took order from Customer 5
+[15.374] Order taken 
+
+Chef prepared meal for Customer 5
+[17.377] Meal prepared 
+
+Waiter 1 served meal to Customer 5 
+[17.377] Meal served 
+
+Waiter 1 seated Customer 12
+[17.377] Customer seated 
+
+Waiter 1 took order from Customer 12
+[17.377] Order taken 
+
+Customer 5's meal is ready
+[17.377] Meal ready 
+
+Chef received order for Customer 12
+[17.377] Order received 
+
+Customer 20 is leaving the restaurant
+[18.377] Customer leaving 
+
+[18.377] Seat acquired
+[18.377] Customer enqueued
+Customer 18 is being seated
+[18.377] Customer seated 
+
+Customer 18 placed order for Pizza
+[18.377] Order placed 
+
+Chef prepared meal for Customer 12
+[19.377] Meal prepared 
+
+Waiter 1 served meal to Customer 12 
+Customer 12's meal is ready
+[19.377] Meal ready 
+
+[19.377] Meal served 
+
+Waiter 1 seated Customer 18
+[19.377] Customer seated 
+
+Waiter 1 took order from Customer 18
+[19.377] Order taken 
+
+Chef received order for Customer 18
+[19.377] Order received 
+
+Customer 5 is leaving the restaurant
+[20.382] Customer leaving 
+
+[20.382] Seat acquired
+[20.382] Customer enqueued
+Customer 8 is being seated
+[20.382] Customer seated 
+
+Customer 8 placed order for Burger
+[20.382] Order placed 
+
+Customer 12 is leaving the restaurant
+Chef prepared meal for Customer 18
+[21.379] Meal prepared 
+
+Waiter 1 served meal to Customer 18 
+Customer 18's meal is ready
+[21.379] Meal ready 
+
+[21.379] Customer leaving 
+
+[21.379] Meal served 
+
+Waiter 1 seated Customer 8
+[21.379] Customer seated 
+
+Waiter 1 took order from Customer 8
+[21.379] Order taken 
+
+[21.379] Seat acquired
+Chef received order for Customer 8
+[21.379] Order received 
+
+[21.379] Customer enqueued
+Customer 14 is being seated
+[21.379] Customer seated 
+
+Customer 14 placed order for Pasta
+[21.379] Order placed 
+
+Chef prepared meal for Customer 8
+[23.379] Meal prepared 
+
+Waiter 1 served meal to Customer 8 
+Customer 8's meal is ready
+[23.379] Meal ready 
+
+[23.379] Meal served 
+
+Waiter 1 seated Customer 14
+[23.379] Customer seated 
+
+Waiter 1 took order from Customer 14
+[23.379] Order taken 
+
+Chef received order for Customer 14
+[23.379] Order received 
+
+Customer 18 is leaving the restaurant
+[24.380] Customer leaving 
+
+[24.380] Seat acquired
+[24.380] Customer enqueued
+Customer 16 is being seated
+[24.380] Customer seated 
+
+Customer 16 placed order for Burger
+[24.380] Order placed 
+
+Chef prepared meal for Customer 14
+[25.381] Meal prepared 
+
+Waiter 1 served meal to Customer 14 
+[25.381] Meal served 
+
+Waiter 1 seated Customer 16
+[25.381] Customer seated 
+
+Waiter 1 took order from Customer 16
+[25.381] Order taken 
+
+Customer 14's meal is ready
+Chef received order for Customer 16
+[25.381] Order received 
+
+[25.381] Meal ready 
+
+Customer 8 is leaving the restaurant
+[26.380] Customer leaving 
+
+[26.380] Seat acquired
+[26.380] Customer enqueued
+Customer 3 is being seated
+[26.380] Customer seated 
+
+Customer 3 placed order for Pizza
+[26.380] Order placed 
+
+Customer 14 is leaving the restaurant
+[26.381] Customer leaving 
+
+[26.381] Seat acquired
+Chef prepared meal for Customer 16
+[27.383] Meal prepared 
+
+Waiter 1 served meal to Customer 16 
+Customer 16's meal is ready
+[27.383] Meal ready 
+
+[27.383] Meal served 
+
+Waiter 1 seated Customer 3
+[27.383] Customer seated 
+
+Waiter 1 took order from Customer 3
+[27.383] Order taken 
+
+[27.383] Customer enqueued
+Customer 9 is being seated
+[27.383] Customer seated 
+
+Customer 9 placed order for Burger
+[27.383] Order placed 
+
+Chef received order for Customer 3
+[27.383] Order received 
+
+Customer 16 is leaving the restaurant
+[28.386] Customer leaving 
+
+[28.386] Seat acquired
+Chef prepared meal for Customer 3
+[29.384] Meal prepared 
+
+Waiter 1 served meal to Customer 3 
+[29.384] Meal served 
+
+Waiter 1 seated Customer 9
+[29.384] Customer seated 
+
+Waiter 1 took order from Customer 9
+[29.384] Order taken 
+
+Customer 3's meal is ready
+[29.384] Customer enqueued
+Customer 1 is being seated
+[29.384] Customer seated 
+
+Customer 1 placed order for Pasta
+[29.384] Meal ready 
+
+[29.384] Order placed 
+
+Chef received order for Customer 9
+[29.384] Order received 
+
+Customer 3 is leaving the restaurant
+[31.388] Customer leaving 
+
+Chef prepared meal for Customer 9
+[31.388] Meal prepared 
+
+Waiter 1 served meal to Customer 9 
+[31.388] Meal served 
+
+Waiter 1 seated Customer 1
+[31.388] Customer seated 
+
+Customer 9's meal is ready
+Chef received order for Customer 1
+[31.388] Meal ready 
+
+Waiter 1 took order from Customer 1
+[31.388] Order taken 
+
+[31.388] Order received 
+
+[31.388] Seat acquired
+[31.388] Customer enqueued
+Customer 4 is being seated
+[31.388] Customer seated 
+
+Customer 4 placed order for Pizza
+[31.388] Order placed 
+
+Chef prepared meal for Customer 1
+[33.393] Meal prepared 
+
+Waiter 1 served meal to Customer 1 
+Customer 1's meal is ready
+[33.393] Meal ready 
+
+[33.393] Meal served 
+
+Waiter 1 seated Customer 4
+[33.393] Customer seated 
+
+Waiter 1 took order from Customer 4
+[33.393] Order taken 
+
+Chef received order for Customer 4
+[33.393] Order received 
+
+Customer 9 is leaving the restaurant
+[34.389] Customer leaving 
+
+[34.389] Seat acquired
+[34.389] Customer enqueued
+Customer 7 is being seated
+[34.389] Customer seated 
+
+Customer 7 placed order for Pizza
+[34.389] Order placed 
+
+Customer 1 is leaving the restaurant
+Chef prepared meal for Customer 4
+[35.396] Meal prepared 
+
+[35.396] Customer leaving 
+
+Waiter 1 served meal to Customer 4 
+[35.396] Meal served 
+
+Waiter 1 seated Customer 7
+[35.396] Customer seated 
+
+Waiter 1 took order from Customer 7
+[35.396] Order taken 
+
+Customer 4's meal is ready
+[35.396] Meal ready 
+
+[35.396] Seat acquired
+[35.396] Customer enqueued
+Customer 10 is being seated
+[35.396] Customer seated 
+
+Customer 10 placed order for Pasta
+[35.396] Order placed 
+
+Chef received order for Customer 7
+[35.396] Order received 
+
+Chef prepared meal for Customer 7
+[37.400] Meal prepared 
+
+Waiter 1 served meal to Customer 7 
+Customer 7's meal is ready
+[37.400] Meal ready 
+
+[37.400] Meal served 
+
+Waiter 1 seated Customer 10
+[37.400] Customer seated 
+
+Waiter 1 took order from Customer 10
+[37.400] Order taken 
+
+Chef received order for Customer 10
+[37.400] Order received 
+
+Customer 4 is leaving the restaurant
+[38.396] Customer leaving 
+
+[38.396] Seat acquired
+[38.396] Customer enqueued
+Customer 19 is being seated
+[38.396] Customer seated 
+
+Customer 19 placed order for Pizza
+[38.396] Order placed 
+
+Customer 7 is leaving the restaurant
+[39.405] Customer leaving 
+
+Chef prepared meal for Customer 10
+[39.405] Seat acquired
+[39.405] Meal prepared 
+
+Waiter 1 served meal to Customer 10 
+[39.405] Meal served 
+
+Waiter 1 seated Customer 19
+[39.405] Customer seated 
+
+Waiter 1 took order from Customer 19
+[39.405] Order taken 
+
+Customer 10's meal is ready
+Chef received order for Customer 19
+[39.405] Order received 
+
+[39.405] Meal ready 
+
+[39.405] Customer enqueued
+Customer 17 is being seated
+[39.405] Customer seated 
+
+Customer 17 placed order for Burger
+[39.405] Order placed 
+
+Chef prepared meal for Customer 19
+[41.410] Meal prepared 
+
+Customer 19's meal is ready
+[41.410] Meal ready 
+
+Waiter 1 served meal to Customer 19 
+[41.410] Meal served 
+
+Waiter 1 seated Customer 17
+[41.410] Customer seated 
+
+Customer 10 is leaving the restaurant
+[41.410] Customer leaving 
+
+Chef received order for Customer 17
+[41.410] Order received 
+
+Waiter 1 took order from Customer 17
+[41.410] Order taken 
+
+[41.410] Seat acquired
+[41.410] Customer enqueued
+Customer 15 is being seated
+[41.410] Customer seated 
+
+Customer 15 placed order for Pasta
+[41.410] Order placed 
+
+Customer 19 is leaving the restaurant
+[43.415] Customer leaving 
+
+Chef prepared meal for Customer 17
+[43.415] Meal prepared 
+
+[43.415] Seat acquired
+Waiter 1 served meal to Customer 17 
+[43.416] Meal served 
+
+Waiter 1 seated Customer 15
+[43.416] Customer seated 
+
+Waiter 1 took order from Customer 15
+[43.416] Order taken 
+
+Chef received order for Customer 15
+[43.416] Order received 
+
+Customer 17's meal is ready
+[43.416] Meal ready 
+
+[43.416] Customer enqueued
+Customer 6 is being seated
+[43.416] Customer seated 
+
+Customer 6 placed order for Pasta
+[43.416] Order placed 
+
+Customer 17 is leaving the restaurant
+[44.416] Customer leaving 
+
+[44.416] Seat acquired
+Chef prepared meal for Customer 15
+[45.416] Meal prepared 
+
+Waiter 1 served meal to Customer 15 
+Customer 15's meal is ready
+[45.416] Meal served 
+
+[45.416] Meal ready 
+
+[45.416] Customer enqueued
+Customer 13 is being seated
+[45.416] Customer seated 
+
+Customer 13 placed order for Pizza
+[45.416] Order placed 
+
+Waiter 1 seated Customer 6
+[45.416] Customer seated 
+
+Waiter 1 took order from Customer 6
+[45.416] Order taken 
+
+Chef received order for Customer 6
+[45.416] Order received 
+
+Chef prepared meal for Customer 6
+[47.420] Meal prepared 
+
+Waiter 1 served meal to Customer 6 
+[47.420] Meal served 
+
+Waiter 1 seated Customer 13
+[47.420] Customer seated 
+
+Waiter 1 took order from Customer 13
+Customer 6's meal is ready
+[47.420] Meal ready 
+
+[47.420] Order taken 
+
+Chef received order for Customer 13
+[47.420] Order received 
+
+Customer 15 is leaving the restaurant
+[48.420] Customer leaving 
+
+[48.420] Seat acquired
+[48.420] Customer enqueued
+Customer 11 is being seated
+[48.420] Customer seated 
+
+Customer 11 placed order for Pizza
+[48.420] Order placed 
+
+Customer 6 is leaving the restaurant
+[48.423] Customer leaving 
+
+Chef prepared meal for Customer 13
+[49.422] Meal prepared 
+
+Waiter 1 served meal to Customer 13 
+Customer 13's meal is ready
+[49.422] Meal served 
+
+Waiter 1 seated Customer 11
+[49.422] Customer seated 
+
+Waiter 1 took order from Customer 11
+[49.422] Order taken 
+
+[49.422] Meal ready 
+
+Chef received order for Customer 11
+[49.422] Order received 
+
+Customer 13 is leaving the restaurant
+[50.427] Customer leaving 
+
+Chef prepared meal for Customer 11
+[51.427] Meal prepared 
+
+Waiter 1 served meal to Customer 11 
+Customer 11's meal is ready
+[51.427] Meal ready 
+
+[51.427] Meal served 
+
+Customer 11 is leaving the restaurant
+[53.432] Customer leaving 
+
+All customers have been served. Closing restaurant.
+[53.432] Restaurant closed
