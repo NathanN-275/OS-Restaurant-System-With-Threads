@@ -1,98 +1,158 @@
-# Project-4-F25
-# Project 4: Restaurant Management Simulation with Threads and Shared Memory
+# Multithreaded Restaurant System
 
-This project requires implementing a multithreaded restaurant management simulation using POSIX threads, mutexes, condition variables, and semaphores in C. The system models customers, waiters, and chefs that interact concurrently. The goal is to achieve correct synchronization and coordination among these entities.
+A concurrent restaurant simulation written in C using POSIX threads, mutexes, condition variables, semaphores, and shared in-memory queues. The project models customers, waiters, and chefs working simultaneously while coordinating access to limited seating and shared order queues.
 
-Conceptually, this project is like Project 3. There are a few differences. One major difference is the implementation of the actors in the simulation as threads. A second major difference is the use of shared memory queues for exchange of information among the resources. Shared memory requires the use of mutual exclusion and synchronization to safely exchange information among the threads. Another change is the use of a queue for arriving customers to wait until a table is available. In this problem there are multiple waiters. Waiters have additional tasks of seating customers as tables become available and delivering meals. Condition variables are used to synchronize and trigger activities in the system.
+## Overview
 
-# Learning Objectives
+Each restaurant role runs as one or more threads inside a single process:
 
-1.         Understand and apply mutual exclusion and condition synchronization.
+- **Customer threads** arrive, wait for an available seat, place an order, wait for their meal, eat, and leave.
+- **Waiter threads** seat customers, take orders, and deliver completed meals.
+- **Chef threads** retrieve pending orders, simulate food preparation, and place meals into a completed-order queue.
 
-2.         Use Pthread mutexes, condition variables, and semaphores.
+The threads exchange work through bounded circular queues stored in shared memory. Mutexes protect shared state, condition variables allow threads to sleep while queues are empty or full, and a counting semaphore limits the number of customers seated at once.
 
-3.         Design producer-consumer queues safely accessed by multiple threads.
+## Current Simulation Configuration
 
-4.         Avoid race conditions, deadlocks, and starvation.
+The current source is configured for a high-load run with:
 
-# System Roles
+- 200 customer threads
+- 10 available tables
+- 5 waiter threads
+- 5 chef threads
+- Queue capacity of 5 items
 
-- Customers: Arrive randomly, wait to be seated, place orders, eat, and leave.
-- Waiters: Seat customers, take orders, and deliver meals.
-- Chefs: Prepare orders and place finished dishes into a ready queue.
+These values are defined as constants in the source and can be changed to test different workloads.
 
-# Architecture
-- Customers arrive and enqueue themselves into a bounded waiting queue (fixed-size circular array).
-- Waiters dequeue customers from the waiting queue, seat them (acquiring a table semaphore), and take orders.
-- Orders are pushed to the shared order queue for chefs.
-- Chefs prepare orders and push them to a completed queue.
-- Waiters deliver completed meals to customers using per-customer condition variables.
+## How It Works
 
-# Synchronization
-- Waiting queue: protected by mutex and condition variables not_empty / not_full.
-- Tables: semaphore limits number of customers seated at once.
-- Orders: mutex + condition variable (order_queue).
-- Delivery: per-customer mutex + condition variable.
+1. The main thread initializes the waiting, order, and completed-order queues.
+2. Customer threads arrive and wait for a seat controlled by a semaphore.
+3. Seated customers enter the waiting queue.
+4. Waiter threads remove customers from the waiting queue and place their orders into the order queue.
+5. Chef threads consume pending orders, simulate preparation, and add finished meals to the completed queue.
+6. Waiter threads retrieve completed meals and signal the correct customer.
+7. Each customer waits on a dedicated condition variable until their meal is delivered.
+8. After eating, the customer releases the seat for another customer.
+9. Once service is complete, the program closes the restaurant, wakes blocked worker threads, joins them, and releases synchronization resources.
 
-# Shared Resources
-- tables_sem: Counting semaphore controlling available tables.
-- waiting_count: Shared counter for waiting customers (protected by mutex).
-- order_queue: Queue of orders waiting for chefs (protected by mutex/condition variable).
-- completed_queue: Queue of finished dishes ready for delivery to customers.
-- Customer.cond_meal_ready: Per-customer condition variable for meal delivery.
+## Concurrency Architecture
 
-# Synchronization Patterns
-- Tables: Controlled via semaphores.
-- Order and Completed Queues: Classic producer/consumer queues protected by mutex and condition variable.
-- Meal Delivery: Waiters signal customer condition variable when meal is ready (chef completed).
+```text
+ Customer Threads
+        |
+        | seat semaphore
+        v
++-------------------+
+|   Waiting Queue   | -- consumed by --> Waiter Threads
++-------------------+                         |
+                                              v
+                                      +---------------+
+                                      |  Order Queue  |
+                                      +---------------+
+                                              |
+                                              v
+                                         Chef Threads
+                                              |
+                                              v
+                                    +-----------------+
+                                    | Completed Queue |
+                                    +-----------------+
+                                              |
+                                              v
+                                      Waiter delivery
+                                              |
+                                              v
+                              Per-customer condition signal
+```
 
-# Project Deliverables
-- Source code implementing restaurant.c and any headers.
-- Makefile compiling with -pthread -Wall.
-- README.md describing design and testing.
-- 2-3 page report discussing concurrency issues, results and metrics used in solution
+## Synchronization Design
 
-## Week 1 Deliverables
-- Data structures for customers, tables and orders
-- Waiting queue , Order queue and completed queue functions for queue/dequeue
-- Main thread, customer thread, waiter thread
+### Bounded queues
 
-## Week 2 Deliverables and Project completion
-- Event logging (use code from Project 3)
-- Chef thread
-- Waiting queue semaphore, locks/mutexes and condition variable integration
-- Testing with different scenarios
+The waiting, order, and completed queues are circular buffers. Each queue contains:
 
-# Testing Scenarios
-- Low Load: Fewer customers than tables.
-- High Load: Many more customers than tables.
-- Multiple chefs/waiters: Demonstrate concurrency.
-- Stress Test: 100+ customers, random arrivals.
+- A mutex for exclusive access
+- A `not_empty` condition variable for consumers
+- A `not_full` condition variable for producers
+- Front, rear, and item-count fields
 
-# Grading Rubric
-- Correct synchronization and concurrency 40
-- Queue implementation correctness 20
-- Waiter/Chef/Customer coordination 20
-- Code style and documentation10
-- Testing and discussion10
+Producers block when a queue is full, while consumers block when it is empty. This avoids busy waiting and demonstrates the producer-consumer pattern.
 
-# Testing / Reporting
-- Terminates after TOTAL_CUSTOMERS are served.
-- All threads exit gracefully.
-- - Insert prints of event occurrences with thread IDs and time of event.
-- Create log file of the simulation activity
-- Test with random delays to reveal timing bugs.
+### Seating semaphore
 
-## Adjustable parameters for testing:
-- TOTAL_CUSTOMERS
-- NUM_TABLES
-- NUM_WAITERS
-- NUM_CHEFS
-- WAITING_CAPACITY
+A named POSIX semaphore tracks available tables. Customers must acquire the semaphore before being seated and release it when they leave. The named-semaphore approach also supports macOS, where unnamed process-shared semaphore support is limited.
 
-## Grading Notes:  
+### Customer meal delivery
 
-No Demo -30%  
-Does not compile and run (or crashes) -15%  
-Student should identify with code comments for each of the graded items -5%  
-5% deduction for missed 'deliverable deadline'  
+Each customer has a mutex, a meal-ready condition variable, and an order-status flag. A waiter signals the appropriate customer after retrieving that customer's completed meal.
+
+### Coordinated shutdown
+
+A shared restaurant-status flag allows worker threads to distinguish an empty queue from a closed restaurant. During shutdown, blocked threads are signaled so they can exit instead of waiting indefinitely.
+
+## Operating-System Concepts Demonstrated
+
+- Thread creation and lifecycle management with `pthread_create()` and `pthread_join()`
+- Mutual exclusion with `pthread_mutex_t`
+- Condition synchronization with `pthread_cond_t`
+- Counting semaphores with `sem_open()`, `sem_wait()`, and `sem_post()`
+- Producer-consumer queues
+- Shared-memory coordination between threads
+- Race-condition and deadlock prevention
+- Graceful worker shutdown
+- Timestamped event logging with `gettimeofday()`
+
+## Build and Run
+
+### Requirements
+
+- A POSIX-compatible operating system such as Linux or macOS
+- GCC or Clang
+- POSIX threads and semaphore support
+
+### Compile
+
+From the repository root:
+
+```bash
+cc -std=c11 -Wall -Wextra -pthread *.c -o restaurant
+```
+
+### Run
+
+```bash
+./restaurant
+```
+
+The terminal output records customer arrivals, seating, order placement, food preparation, meal delivery, departures, and restaurant shutdown.
+
+## Testing
+
+Useful configurations include:
+
+- Fewer customers than tables to verify basic execution
+- More customers than tables to test semaphore-controlled waiting
+- Multiple waiters and chefs to expose race conditions
+- Small queue capacities to force `not_full` and `not_empty` waits
+- High customer counts to stress shutdown and scheduling behavior
+
+## Known Limitation
+
+During development, some high-load thread schedules could leave a small number of customers or worker threads waiting near the end of the simulation. The restaurant-status flag and shutdown broadcasts reduce this problem, but the termination path would benefit from additional stress testing and stricter accounting of queued, active, and completed customers.
+
+## Possible Future Improvements
+
+- Accept customer, table, waiter, chef, and queue counts as command-line arguments
+- Separate queue and simulation logic into reusable source and header files
+- Add complete error handling for all thread and semaphore operations
+- Track throughput, average wait time, and total service time
+- Replace global shutdown state with explicit sentinel work items or a structured lifecycle controller
+- Add repeatable stress tests and ThreadSanitizer checks
+- Save event logs to a file for later analysis
+
+## Coursework Attribution
+
+This project was originally developed for **CIS 3207 at Temple University** during Fall 2025. The restaurant-simulation concept and project requirements were provided through the course; the multithreaded C implementation and portfolio documentation in this repository represent my work.
+
+The repository is shared as a portfolio example of operating-systems and concurrent-programming concepts. Students completing similar coursework should follow their institution's academic-integrity policies and should not submit this implementation as their own.
